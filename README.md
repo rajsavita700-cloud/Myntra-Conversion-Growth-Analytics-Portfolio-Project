@@ -289,6 +289,19 @@ No uplift has been measured. The recommendation is to investigate Accessories fi
 
 ## 7. Tools and Technologies
 
+This project was developed using OpenAI Codex as an AI development partner.
+
+Codex supported the project across the following areas
+
+- SQL query development and data modelling
+- Data validation and KPI calculations
+- Python-based statistical analysis and predictive modelling
+- Power BI dashboard development and design
+- Business interpretation and recommendations
+- Documentation and presentation preparation
+
+The project demonstrates an AI-assisted analytics workflow, with an emphasis on reproducible calculations, transparent assumptions and evidence-based business recommendations.
+
 | Tool | Purpose |
 |---|---|
 | SQL / SQLite | Data modelling, validation and analysis |
