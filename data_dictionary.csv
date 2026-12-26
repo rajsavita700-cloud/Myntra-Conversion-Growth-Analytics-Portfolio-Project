@@ -1,0 +1,56 @@
+column,group,data_type,description,populated_when,null_pct,example
+event_date,Event,string (YYYYMMDD),Date of the event in the property time zone (Asia/Kolkata).,Always,0.0,20260902
+event_timestamp,Event,"int64 (microseconds, UTC)","Time the event was logged on the client, microseconds since Unix epoch (GA4 format).",Always,0.0,1788322704260373
+event_datetime_ist,Event,string,"event_timestamp rendered as IST date-time, for readability (not a GA4 field).",Always,0.0,2026-09-02 09:48:24.260
+event_name,Event,string,GA4 event name. session_end is not a standard GA4 web event; it marks the last moment of the session.,Always,0.0,view_item
+event_previous_timestamp,Event,"Int64 (microseconds, UTC)",GA4 meaning: when this same event_name was previously logged for this user.,Null on the user's first occurrence of that event in the export window,28.41,1794066825670644
+event_bundle_sequence_id,Event,int64,"Sequential id of the upload bundle; increases per user, events sent within ~1.5 s share a bundle.",Always,0.0,45
+user_pseudo_id,User,string,"Anonymous browser/device id; 12 characters, A-Z and 0-9 only. One device per id, as in GA4.",Always,0.0,HUQIQCCR4FCP
+user_first_visit_timestamp,User,"int64 (microseconds, UTC)",When the user was first seen. Earlier than the window for users who were already customers before September 2026.,Always,0.0,1749358608681424
+is_logged_in,User,int (0/1),1 when the user is signed in to a Myntra account at the time of the event.,Always,0.0,1
+ga_session_id,Session,int64,"GA4 session id = session start time in Unix seconds. Unique per user, not globally; use user_pseudo_id + ga_session_id as the session key.",Always,0.0,1788322462
+ga_session_number,Session,int64,Count of sessions for this user so far (1 = first ever session).,Always,0.0,2
+session_engaged,Session,int (0/1),"1 if the session lasted 10 s or more, had 2+ page views or a purchase.",Always,0.0,1
+engagement_time_msec,Session,Int64,"Foreground time since the previous event, in milliseconds.",Null on first_visit and session_start,11.63,74824
+device_category,Device,string,mobile / desktop / tablet.,Always,0.0,mobile
+device_brand,Device,string,Device maker.,Null for Linux desktops,0.66,Xiaomi
+device_model,Device,string,Device model.,Null for Windows and Linux desktops,18.13,Galaxy A15
+operating_system,Device,string,Operating system.,Always,0.0,Android
+operating_system_version,Device,string,Operating system version.,Null for Linux,0.66,Android 14
+browser,Device,string,Browser name.,Always,0.0,Chrome
+screen_resolution,Device,string,Screen resolution WxH.,Always,0.0,360x780
+language,Device,string,Browser language.,Always,0.0,en-in
+country,Geography,string,Country from IP. About 98% India.,Always,0.0,India
+state,Geography,string,State / region from IP.,Always,0.0,Uttar Pradesh
+city,Geography,string,City from IP.,Null for ~1% of Indian users whose IP did not resolve to a city,1.19,Agra
+traffic_source,Acquisition,string,"Session source (google, (direct), instagram, newsletter, ...).",Always,0.0,google
+traffic_medium,Acquisition,string,"Session medium (organic, cpc, paid_social, email, push, affiliate, referral, (none)).",Always,0.0,organic
+traffic_campaign,Acquisition,string,Session campaign; (organic)/(direct)/(referral) for untagged traffic.,Always,0.0,(organic)
+source_platform,Acquisition,string,"Ad platform that owns the source: Google Ads, Manual (UTM-tagged) or (not set).",Always,0.0,(not set)
+page_type,Page,string,"Kind of page the event happened on: home, listing, search_results, product, cart, wishlist, login, checkout_address, checkout_payment, order_confirmation.",Always,0.0,product
+page_location,Page,string,Page URL. Landing pages of tagged traffic carry utm_* parameters.,Always,0.0,https://www.myntra.com/trousers/louis-philippe/louis-philippe-men-blue-pleated-trousers/33939293/buy
+item_id,Ecommerce,string,Product id; always maps to the same product in products.csv. For multi-item events this is the first line item.,"Item events: select_item, view_item, add_to_cart, remove_from_cart, wishlist_add, wishlist_remove, view_cart, begin_checkout, add_shipping_info, add_payment_info, purchase",75.9,MNYSNGU0012
+item_name,Ecommerce,string,Product name.,Same as item_id,75.9,IDEE Unisex Round UV Protected Sunglasses
+item_category,Ecommerce,string,"Top-level category (Topwear, Footwear, Ethnic Wear, ...).","Item events, and view_item_list on category / search listings",67.38,Accessories
+item_category2,Ecommerce,string,"Sub-category (T-Shirts, Sneakers, Kurtas, ...).","Item events, and view_item_list on category / search listings",67.38,Sunglasses
+brand,Ecommerce,string,Product brand.,Same as item_id,75.9,IDEE
+gender,Ecommerce,string,"Product gender (Men, Women, Unisex, Boys, Girls).","Item events, and view_item_list on category / search listings",67.38,Men
+item_variant,Ecommerce,string,Selected size. A user keeps the same size within a size system.,"add_to_cart and later cart events for sized products; null for unsized products (watches, bags, beauty, home) and before a size is chosen",97.61,L
+price,Ecommerce,Int64 (INR),Selling price per unit after the product's standing discount. Fixed per item_id.,Same as item_id,75.9,1374
+discount,Ecommerce,Int64 (INR),"MRP minus price, per unit. Fixed per item_id.",Same as item_id,75.9,1125
+quantity,Ecommerce,Int64,Units of the (first) item.,Same as item_id,75.9,1
+currency,Ecommerce,string,INR.,Ecommerce events,75.9,INR
+item_list_name,Ecommerce,string,"List the product was shown in (Category: Men T-Shirts, Search Results, Similar Products, Wishlist, Home - Trending Now, sale lists). Carried to view_item / add_to_cart for list attribution.","view_item_list, select_item; view_item and add_to_cart when the product was reached from a list",70.02,Search Results
+item_list_position,Ecommerce,Int64,1-based position of the product in that list.,select_item; view_item and add_to_cart reached from a positioned list,80.53,1
+items_count,Ecommerce,Int64,Number of products shown (view_item_list) or distinct line items in the event.,view_item_list and item events,65.4,50
+items,Ecommerce,string (JSON),"GA4-style items array: item_id, price, quantity, item_variant for every line item. Join to products.csv for attributes.",Item events,75.9,"[{""item_id"":""MNYSNGU0012"",""price"":1374,""quantity"":1,""item_variant"":null}]"
+event_value,Ecommerce,Int64 (INR),"GA4 'value' parameter: price x quantity for item events, basket total for cart events, revenue for purchase.",Item events and view_cart,75.9,769
+search_term,Search,string,"What the user typed (lower case, occasional typos and brand names).","search, and the view_item_list of its results",93.88,off white ladies slip on shoes
+method,User,string,"How the user signed in or signed up (OTP, Password, Google).",login and sign_up only,99.54,Google
+transaction_id,Transaction,string,"Order id, unique per purchase.",purchase only,99.83,ORD89560459950
+purchase_revenue,Transaction,Int64 (INR),Basket total - coupon_discount + shipping.,purchase only,99.83,1435
+coupon,Transaction,string,Coupon code applied.,purchase with a coupon,99.95,FIRST300
+coupon_discount,Transaction,Int64 (INR),Amount taken off by the coupon.,purchase with a coupon,99.95,300
+shipping,Transaction,Int64 (INR),"Shipping fee: 0 at or above INR 799, else 79; +99 for Express.",purchase only,99.83,0
+shipping_tier,Transaction,string,Standard / Express.,add_shipping_info and purchase,99.61,Standard
+payment_type,Transaction,string,"UPI, Cash on Delivery, cards, Wallet, Net Banking, Pay Later.",add_payment_info and purchase,99.63,Cash on Delivery
